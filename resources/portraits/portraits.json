@@ -1,0 +1,54 @@
+{
+  "portraits": [
+    {
+      "characterId": "hero",
+      "expression": "normal",
+      "path": "res://resources/sprites/hero/hero_normal.png"
+    },
+    {
+      "characterId": "hero",
+      "expression": "happy",
+      "path": "res://resources/sprites/hero/hero_happy.png"
+    },
+    {
+      "characterId": "hero",
+      "expression": "angry",
+      "path": "res://resources/sprites/hero/hero_angry.png"
+    },
+    {
+      "characterId": "hero",
+      "expression": "sad",
+      "path": "res://resources/sprites/hero/hero_sad.png"
+    },
+    {
+      "characterId": "hero",
+      "expression": "fear",
+      "path": "res://resources/sprites/hero/hero_fear.png"
+    },
+    {
+      "characterId": "heroine",
+      "expression": "normal",
+      "path": "res://resources/sprites/heroine/heroine_normal.png"
+    },
+    {
+      "characterId": "heroine",
+      "expression": "happy",
+      "path": "res://resources/sprites/heroine/heroine_happy.png"
+    },
+    {
+      "characterId": "heroine",
+      "expression": "angry",
+      "path": "res://resources/sprites/heroine/heroine_angry.png"
+    },
+    {
+      "characterId": "heroine",
+      "expression": "sad",
+      "path": "res://resources/sprites/heroine/heroine_sad.png"
+    },
+    {
+      "characterId": "heroine",
+      "expression": "fear",
+      "path": "res://resources/sprites/heroine/heroine_fear.png"
+    }
+  ]
+}

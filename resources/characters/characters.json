@@ -1,0 +1,19 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "",
+      "portraitPath": ""
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "portraitPath": "res://resources/characters/portraits/hero_portrait.png"
+    },
+    {
+      "id": "heroine",
+      "name": "Heroine",
+      "portraitPath": "res://resources/characters/portraits/heroine_portrait.png"
+    }
+  ]
+}

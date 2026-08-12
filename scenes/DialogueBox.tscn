@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlgbox0000001"]
+
+[ext_resource type="Script" path="res://scripts/ui/DialogueBox.cs" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="panel_bg"]
+bg_color = Color(0, 0, 0, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="DialogueBox" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="DialoguePanel" type="Panel" parent="."]
+anchors_preset = 12
+anchor_top = 0.75
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.0
+offset_bottom = 0.0
+theme_override_styles/panel = SubResource("panel_bg")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialoguePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialoguePanel/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Portrait" type="TextureRect" parent="DialoguePanel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 120)
+texture = null
+expand_mode = 0
+stretch_mode = 5
+
+[node name="TextBox" type="VBoxContainer" parent="DialoguePanel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="NameLabel" type="RichTextLabel" parent="DialoguePanel/MarginContainer/HBoxContainer/TextBox"]
+layout_mode = 2
+bbcode_enabled = true
+text = ""
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.8, 0.9, 1, 1)
+theme_override_font_sizes/normal_font_size = 22
+
+[node name="Text" type="RichTextLabel" parent="DialoguePanel/MarginContainer/HBoxContainer/TextBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = ""
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 26

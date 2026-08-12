@@ -1,0 +1,32 @@
+# Godot
+.godot/
+*.import
+*.uid
+export/
+
+# Addons (install via AssetLib or manually)
+addons/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build
+*.pck
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Godot-specific
+*.tmp
+*.log

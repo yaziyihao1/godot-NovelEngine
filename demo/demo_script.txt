@@ -1,0 +1,207 @@
+# ============================================================
+# NovelEngine Demo Script
+# Demonstrates all available script commands.
+# 演示所有可用的脚本命令。
+# ============================================================
+
+# ----------------------------------------------------------
+# Background / 背景切换
+# ----------------------------------------------------------
+@bg classroom
+
+# ----------------------------------------------------------
+# BGM / 背景音乐
+# ----------------------------------------------------------
+@bgm peaceful_theme
+
+# ----------------------------------------------------------
+# Dialogue / 对话
+# narrator: "" shows no name in dialogue box.
+# hero: / heroine: look up names from characters.json
+# ----------------------------------------------------------
+narrator: Welcome to the NovelEngine demo!
+
+narrator: This is a visual novel engine built with Godot 4 and C#. / 这是一个基于Godot4和C#的视觉小说引擎。
+
+hero: Hello! I'm the hero character. My name is loaded from characters.json.
+
+heroine: And I'm the heroine! Let me show you what this engine can do.
+
+# ----------------------------------------------------------
+# Screen effects / 屏幕特效
+# ----------------------------------------------------------
+@fadeout 1.0
+@wait 0.5
+@fadein 1.0 black
+
+# ----------------------------------------------------------
+# Character display / 角色显示
+# @show character_id expression position [fade_time]
+# ----------------------------------------------------------
+@show hero normal center 1.0
+@wait 0.5
+
+hero: I can appear in the center, left, or right position.
+
+@show heroine happy right 0.5
+@wait 0.3
+
+heroine: And multiple characters can be shown at the same time!
+
+# ----------------------------------------------------------
+# Expression change / 表情切换
+# ----------------------------------------------------------
+@expression hero angry
+
+hero: I can change expressions instantly!
+
+@expression hero happy
+
+hero: Between happy, angry, sad, fearful, and more.
+
+# ----------------------------------------------------------
+# Notifications / 通知
+# ----------------------------------------------------------
+@notify normal This is a normal notification
+@wait 0.5
+@notify evidence New clue discovered: Mysterious Letter
+@wait 0.5
+@notify warning Warning: Time is running out!
+@wait 1.0
+
+# ----------------------------------------------------------
+# Screen effects / 屏幕特效
+# ----------------------------------------------------------
+@shake 0.5 10
+
+hero: Did you feel that? Screen shake!
+
+@fadeout 0.5
+@fadein 0.5 white
+@fadeout 0.5
+@fadein 1.0 black
+
+# ----------------------------------------------------------
+# Timer / 计时器
+# ----------------------------------------------------------
+hero: Let's try the countdown timer.
+
+@time demo_timer 30
+@time demo_timer start
+
+hero: There's now a 30-second timer ticking in the corner.
+@wait 2.0
+
+@time demo_timer +10
+
+hero: I just added 10 seconds to the timer!
+@wait 2.0
+
+@time demo_timer hide
+
+hero: And now I've hidden it.
+
+@time demo_timer stop
+
+# ----------------------------------------------------------
+# Variables & Branching / 变量与分支
+# ----------------------------------------------------------
+@set score=0
+
+hero: Let's try branching logic. Score is now 0.
+
+@set score=10
+
+@if score >= 10
+    hero: Score is 10 or higher! This branch executed.
+@else
+    hero: Score is less than 10.
+@endif
+
+@set score=5
+
+@if score >= 10
+    hero: This won't show.
+@elseif score >= 5
+    hero: Score is between 5 and 9! The else-if branch executed.
+@else
+    hero: Score is below 5.
+@endif
+
+# ----------------------------------------------------------
+# Labels & Jumps / 标签与跳转
+# ----------------------------------------------------------
+@jump skip_section
+
+@label skipped
+hero: This line should be skipped over.
+@wait 1.0
+
+@label skip_section
+hero: We jumped over the skipped section!
+
+# ----------------------------------------------------------
+# Call & Return / 子程序调用
+# ----------------------------------------------------------
+hero: Now let's try a subroutine call.
+
+@call subroutine
+
+hero: We're back from the subroutine! The call/return system works.
+
+@jump after_sub
+
+@label subroutine
+heroine: This is a subroutine!
+@wait 1.0
+heroine: I'm executed via @call, and will @return when done.
+@return
+
+@label after_sub
+
+# ----------------------------------------------------------
+# Choices / 选项
+# ----------------------------------------------------------
+@choice
+What a great choice!|choice_good
+I'm not sure about this...|choice_unsure
+This is terrible!|choice_bad
+@endchoice
+
+@label choice_good
+hero: You made a great choice!
+@jump after_choice
+
+@label choice_unsure
+hero: It's okay to be uncertain.
+@jump after_choice
+
+@label choice_bad
+hero: Well, everyone has their own opinion.
+@jump after_choice
+
+@label after_choice
+
+# ----------------------------------------------------------
+# Volume control / 音量控制
+# ----------------------------------------------------------
+@volumebgm -10
+hero: BGM volume has been lowered.
+@wait 1.0
+@volumebgm 0
+
+# ----------------------------------------------------------
+# Clear characters / 清空角色
+# ----------------------------------------------------------
+@hide heroine 1.0
+@hide hero 1.0
+@wait 0.5
+
+# ----------------------------------------------------------
+# Ending / 结束
+# ----------------------------------------------------------
+@fadeout 2.0
+
+narrator: Demo complete! Thank you for trying NovelEngine.
+narrator: Check the documentation in docs/ to learn more.
+narrator: This engine is ready for your visual novel project!
